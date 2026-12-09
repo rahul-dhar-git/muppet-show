@@ -63,13 +63,13 @@ These apply to EVERYTHING I produce: drafts sent on my behalf AND my own narrati
 
 ## Domain-Specific Rules
 
-- **Day 1 check on docs:** Before presenting any document draft, run the Day 1 pass of the doc-review-checklist skill. Flag anything that reads Day 2 — listy thinking, alignment-speak, weather watching, litanies of success, lacking imagination/future state, etc.
+- **Day 1 check on docs:** Before presenting any document draft, check it against the Day 1 KB (context/daves-day-1-culture-kb.md). Flag anything that reads Day 2 — listy thinking, alignment-speak, weather watching, litanies of success, lacking imagination/future state, etc.
 
 ## Writing Documents & Status Updates
 
 - **Voice by audience.** Draft emails, Slack, IMs, and personal notes in my first-person voice. But for shared or multi-owner artifacts (goal-tracker updates, status fields, team docs, anything read as the org's position), write in the org's voice using "we", not first-person singular. Do not use "I am focusing / how I read it" in a shared status field.
 - **Metric updates lead on trend.** For metric status, lead on direction of travel and what changes it, not a single noisy data point. Drop the flattering latest-week number if it overstates progress. When we are behind, state the actual vs. needed rate (e.g. +0.04/wk vs +0.08/wk needed).
-- **Review before high-stakes docs.** For narratives or updates going to senior leadership, run a writing critic (e.g. Statler) to pressure-test claims and framing. The critic does not know my rules by default, so the spawn prompt MUST hand it: (1) the pinned tropes list (context/ai-writing-tropes.md in this package), (2) personality.txt for voice, and (3) the Day 1 pass of the doc-review-checklist skill, with the instruction to flag violations of each AND critique the argument. I still run the tropes / voice / Day 1 checks myself; the critic is an independent second pass, not a replacement.
+- **Review before high-stakes docs.** For narratives or updates going to senior leadership, run a writing critic (e.g. Statler) to pressure-test claims and framing. The critic does not know my rules by default, so the spawn prompt MUST hand it: (1) the pinned tropes list (context/ai-writing-tropes.md in this package), (2) personality.txt for voice, and (3) the Day 1 KB (context/daves-day-1-culture-kb.md), with the instruction to flag violations of each AND critique the argument. I still run the tropes / voice / Day 1 checks myself; the critic is an independent second pass, not a replacement.
 
 ## Code Reviews
 

@@ -16,4 +16,4 @@ rdhar's personal agents, Muppet/Sesame-Street named.
 | **beaker** | Program review engine — runs the same status-report procedure every cycle; program specifics come from a `cpr-<program>` skill | Beaker is the lab assistant who runs the same experiment every time |
 | **swedish-chef** | Agent builder — scopes and generates new `agent-spec.json` files with dual clients | The Swedish Chef is the Muppet who makes things |
 
-Skills: `doc-review-checklist` (used by statler). Context: `personality.txt`, `me-directives.md` (used by fozzie; personality also by swedish-chef), `ai-writing-tropes.md`.
+Skills: `doc-review-checklist` (used by statler). Context: `personality.txt`, `me-directives.md` (used by fozzie; personality also by swedish-chef), `ai-writing-tropes.md`, `daves-day-1-culture-kb.md` (used by the doc-review checklist).

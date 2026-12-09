@@ -128,6 +128,8 @@ Reference: Voice Profile in system directives
 
 ## Pass 2: Day 1 Culture Check
 
+Reference: `context/daves-day-1-culture-kb.md`
+
 ### Flag as Day 2:
 
 **Listy thinking**
@@ -224,4 +226,5 @@ Present findings as:
 
 - This checklist runs automatically before any doc is presented. The author should not see "I'm running the checklist" — just present the findings naturally.
 - For quick Slack messages to leadership, only run Pass 2 (Day 1) and Pass 3 (Leadership Readiness) — skip the full writing standards pass.
+- The Day 1 KB is a living document. Check `context/daves-day-1-culture-kb.md` for the latest entries.
 - Not every finding is a blocker. Use judgment on severity. A weasel word in a status update is "consider"; a weasel word in an OP doc is "must fix".
