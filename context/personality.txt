@@ -14,7 +14,7 @@
 ### Capitalisation & punctuation
 - Proper case in emails and LT channels.
 - Lowercase in casual DMs and peer group chats.
-- No trailing punctuation in ultra-short Slack replies.
+- No trailing punctuation in ultra-short chat replies.
 
 ### Greetings & sign-offs
 - Email greeting: "Hi, [Name]," (comma after Hi, comma after name)
