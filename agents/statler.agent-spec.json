@@ -6,19 +6,7 @@
   "skills": [
     "doc-review-checklist"
   ],
-  "requiresMcp": [],
-  "kiro": {
-    "mcpServers": {},
-    "tools": [
-      "read"
-    ],
-    "allowedTools": [
-      "read"
-    ]
-  },
-  "claude": {
-    "tools": [
-      "Read"
-    ]
-  }
+  "tools": [
+    "Read"
+  ]
 }

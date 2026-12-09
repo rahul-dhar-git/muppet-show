@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""Install the muppet-show agents into Claude Code and/or Kiro.
+"""Install the muppet-show agents into Claude Code.
 
 Reads agents/*.agent-spec.json and writes:
-  Claude Code: ~/.claude/agents/<name>.md, plus a symlink per skill in ~/.claude/skills/
-  Kiro:        ~/.kiro/agents/<name>.json
+  ~/.claude/agents/<name>.md      one subagent per spec
+  ~/.claude/skills/<skill>        a symlink to each skill in this repo
 
 Context files and skills are referenced by absolute path into this repo, so
 edits to context/ and skills/ take effect without reinstalling. Edits to an
 agent spec need a re-run. Keep this clone where it is; if you move it, re-run.
 
 Usage:
-  ./install.py                     install every agent for Claude Code and Kiro
+  ./install.py                     install every agent
   ./install.py statler waldorf     install only these agents
-  ./install.py --only claude       one tool only (claude or kiro)
   ./install.py --dry-run           show what would change
   ./install.py --uninstall         remove everything this script installed
   ./install.py --force             overwrite files this script did not create
@@ -38,7 +37,7 @@ def load_specs(names):
     return {n: s for n, s in specs.items() if not names or n in names}
 
 
-def resource_paths(spec):
+def files_to_read(spec):
     paths = [REPO / "context" / c for c in spec.get("context", [])]
     paths += [REPO / "skills" / s / "SKILL.md" for s in spec.get("skills", [])]
     for p in paths:
@@ -47,60 +46,30 @@ def resource_paths(spec):
     return paths
 
 
-def full_prompt(spec, read_files):
-    lines = [
-        f"Paths such as context/..., skills/... and agents/... are relative to the "
-        f"muppet-show repo at {REPO}."
-    ]
-    if read_files:
-        lines.append("Before responding, read these files:")
-        lines += [f"- {p}" for p in resource_paths(spec)]
-    return "\n".join(lines) + "\n\n" + spec["prompt"]
-
-
-def claude_agent(spec):
+def agent_file(spec):
     front = ["---", f"name: {spec['name']}", f"description: {json.dumps(spec['description'], ensure_ascii=False)}"]
-    tools = spec.get("claude", {}).get("tools")
-    if tools is not None:  # None means: inherit every tool the session has
-        front.append(f"tools: {', '.join(tools)}")
+    if spec.get("tools") is not None:  # null means: inherit every tool the session has
+        front.append(f"tools: {', '.join(spec['tools'])}")
     front.append("---")
-    return "\n".join(front) + "\n\n" + full_prompt(spec, read_files=True) + "\n"
+    preamble = [f"Paths such as context/..., skills/... and agents/... are relative to the muppet-show repo at {REPO}."]
+    reads = files_to_read(spec)
+    if reads:
+        preamble.append("Before responding, read these files:")
+        preamble += [f"- {p}" for p in reads]
+    return "\n".join(front) + "\n\n" + "\n".join(preamble) + "\n\n" + spec["prompt"] + "\n"
 
 
-def kiro_agent(spec):
-    kiro = spec.get("kiro", {})
-    out = {
-        "name": spec["name"],
-        "description": spec["description"],
-        # Kiro loads `resources` into context itself, so no read-these-files list.
-        "prompt": full_prompt(spec, read_files=False),
-        "mcpServers": kiro.get("mcpServers", {}),
-        "tools": kiro.get("tools", []),
-        "allowedTools": kiro.get("allowedTools", []),
-        "resources": [f"file://{p}" for p in resource_paths(spec)],
-    }
-    if spec.get("requiresMcp"):
-        out["includeMcpJson"] = True  # pick up servers from ~/.kiro/settings/mcp.json
-    return json.dumps(out, indent=2, ensure_ascii=False) + "\n"
-
-
-def plan(specs, tools, home):
+def plan(specs, home):
     """Return [(kind, path, payload)]: kind is 'file' (payload=text) or 'link' (payload=target)."""
-    items = []
+    items, seen = [], set()
     for spec in specs.values():
-        if "claude" in tools:
-            items.append(("file", home / ".claude/agents" / f"{spec['name']}.md", claude_agent(spec)))
-            for s in spec.get("skills", []):
-                items.append(("link", home / ".claude/skills" / s, REPO / "skills" / s))
-        if "kiro" in tools:
-            items.append(("file", home / ".kiro/agents" / f"{spec['name']}.json", kiro_agent(spec)))
-    # A skill shared by two agents shows up twice.
-    seen, unique = set(), []
-    for it in items:
-        if it[1] not in seen:
-            seen.add(it[1])
-            unique.append(it)
-    return unique
+        candidates = [("file", home / ".claude/agents" / f"{spec['name']}.md", agent_file(spec))]
+        candidates += [("link", home / ".claude/skills" / s, REPO / "skills" / s) for s in spec.get("skills", [])]
+        for it in candidates:
+            if it[1] not in seen:  # a skill shared by two agents shows up twice
+                seen.add(it[1])
+                items.append(it)
+    return items
 
 
 def read_manifest():
@@ -110,31 +79,23 @@ def read_manifest():
         return set()
 
 
-def write_manifest(paths, dry):
-    if not dry:
-        MANIFEST.write_text(json.dumps(sorted(paths), indent=2) + "\n")
+def is_link_to(path, target):
+    return path.is_symlink() and pathlib.Path(os.readlink(path)) == target
 
 
-def ours(path, kind, payload, manifest):
-    if str(path) in manifest:
-        return True
-    if kind == "link" and path.is_symlink():
-        return pathlib.Path(os.readlink(path)) == payload
-    return False
-
-
-def install(specs, tools, home, dry, force):
+def install(specs, home, dry, force):
     manifest = read_manifest()
     skipped = 0
-    for kind, path, payload in plan(specs, tools, home):
+    for kind, path, payload in plan(specs, home):
         exists = path.exists() or path.is_symlink()
-        if exists and not force and not ours(path, kind, payload, manifest):
+        ours = str(path) in manifest or (kind == "link" and is_link_to(path, payload))
+        if exists and not force and not ours:
             print(f"skip    {path} (exists and was not installed by this script; use --force)")
             skipped += 1
             continue
         unchanged = exists and (
-            (kind == "file" and not path.is_symlink() and path.read_text() == payload)
-            or (kind == "link" and path.is_symlink() and pathlib.Path(os.readlink(path)) == payload)
+            (kind == "file" and not path.is_symlink() and path.is_file() and path.read_text() == payload)
+            or (kind == "link" and is_link_to(path, payload))
         )
         if unchanged:
             print(f"same    {path}")
@@ -151,13 +112,8 @@ def install(specs, tools, home, dry, force):
                 else:
                     path.symlink_to(payload, target_is_directory=True)
         manifest.add(str(path))
-    write_manifest(manifest, dry)
-
-    needs = sorted({m for s in specs.values() for m in s.get("requiresMcp", [])})
-    if needs:
-        print("\nSome agents need MCP servers you configure yourself: " + ", ".join(needs))
-        print("  Claude Code: claude mcp add --scope user <name> -- <command>")
-        print("  Kiro:        add them to ~/.kiro/settings/mcp.json")
+    if not dry:
+        MANIFEST.write_text(json.dumps(sorted(manifest), indent=2) + "\n")
     if skipped:
         print(f"\n{skipped} item(s) skipped.")
     if dry:
@@ -175,16 +131,15 @@ def uninstall(dry):
             print(f"remove  {path}")
             if not dry:
                 path.unlink()
-    if not dry:
-        MANIFEST.unlink()
-    else:
+    if dry:
         print("\nDry run: nothing removed.")
+    else:
+        MANIFEST.unlink()
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("agents", nargs="*", help="agent names (default: all)")
-    ap.add_argument("--only", choices=["claude", "kiro"], help="install for one tool only")
     ap.add_argument("--uninstall", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true")
@@ -192,8 +147,7 @@ def main():
     a = ap.parse_args()
     if a.uninstall:
         return uninstall(a.dry_run)
-    tools = [a.only] if a.only else ["claude", "kiro"]
-    install(load_specs(a.agents), tools, a.home.expanduser(), a.dry_run, a.force)
+    install(load_specs(a.agents), a.home.expanduser(), a.dry_run, a.force)
 
 
 if __name__ == "__main__":

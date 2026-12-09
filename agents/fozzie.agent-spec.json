@@ -8,44 +8,5 @@
     "ai-writing-tropes.md"
   ],
   "skills": [],
-  "requiresMcp": [
-    "slack-mcp",
-    "outlook-mcp",
-    "asana-mcp"
-  ],
-  "kiro": {
-    "mcpServers": {},
-    "tools": [
-      "read",
-      "write",
-      "@slack-mcp",
-      "@outlook-mcp",
-      "@asana-mcp"
-    ],
-    "allowedTools": [
-      "read",
-      "@asana-mcp",
-      "@slack-mcp/get_messages",
-      "@slack-mcp/batch_get_messages",
-      "@slack-mcp/get_thread",
-      "@slack-mcp/batch_get_threads",
-      "@slack-mcp/get_channel",
-      "@slack-mcp/get_conversation_details",
-      "@slack-mcp/lookup_user",
-      "@slack-mcp/list_dms",
-      "@slack-mcp/list_my_channels",
-      "@outlook-mcp/email_inbox",
-      "@outlook-mcp/email_search",
-      "@outlook-mcp/email_read",
-      "@outlook-mcp/email_folders",
-      "@outlook-mcp/email_list_folders",
-      "@outlook-mcp/calendar_view",
-      "@outlook-mcp/calendar_search",
-      "@outlook-mcp/calendar_availability",
-      "@outlook-mcp/email_draft"
-    ]
-  },
-  "claude": {
-    "tools": null
-  }
+  "tools": null
 }
