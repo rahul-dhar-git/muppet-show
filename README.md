@@ -18,8 +18,8 @@ Skills: `doc-review-checklist` (used by statler). Context: `personality.txt`, `m
 Needs Python 3 (no other dependencies).
 
 ```bash
-git clone https://github.com/rahul-dhar-git/muppet-show.git ~/Code/muppet-show-agents
-cd ~/Code/muppet-show-agents
+git clone https://github.com/rahul-dhar-git/muppet-show.git ~/Code/muppet-show
+cd ~/Code/muppet-show
 ./install.py --dry-run   # preview
 ./install.py             # install every agent
 ```
