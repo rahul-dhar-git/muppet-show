@@ -101,11 +101,12 @@ Reference: Voice Profile in system directives
 
 **Structure**
 - [ ] Has clear title with document type and date
-- [ ] Has executive summary (purpose + recommendation + decisions needed)
+- [ ] Names the question the doc answers, and answers it directly in the opening (then recommendation + decisions needed). If the question is unclear, ask whoever requested the doc.
+- [ ] Mental model up top: a short "how to think about this", ideally as tenets, before the detail
 - [ ] Uses logical heading hierarchy (H1 title, H2 sections, H3 subsections)
 - [ ] Most important information is front-loaded
 - [ ] Recommendations are clear with owners and deadlines
-- [ ] Stays within the page limit for the format (appendices excluded)
+- [ ] 1-2 pages by default (appendices excluded). Anything longer needs a reason; lazy detail slows the decision
 
 **Language**
 - [ ] Active voice throughout
@@ -122,7 +123,9 @@ Reference: Voice Profile in system directives
 - [ ] All claims supported by specific numbers
 - [ ] Tables include headers, units, and context
 - [ ] Comparisons have baselines (X improved from Y to Z, not just "X improved")
-- [ ] Dates are specific (not "soon", "Q2", or "next quarter" without a year unless the year is clear from context
+- [ ] Dates are specific (not "soon", "Q2", or "next quarter" without a year unless the year is clear from context)
+- [ ] Metrics are paired with levers: what action moves this number, and did the action cause the outcome?
+- [ ] Anecdotes are reconciled with the data. An anecdote that contradicts a metric means the metric is incomplete or a false proxy; say which
 
 ---
 
@@ -163,6 +166,17 @@ Reference: `context/daves-day-1-culture-kb.md`
 - [ ] Org charts or levels used as proxies for good judgment
 - [ ] Appeals to authority instead of data or customer impact
 
+**Cluster bombing**
+- [ ] Dumps what the author knows about a topic instead of answering a reader's question
+- [ ] Sections that don't serve the question or the decision
+
+**Activity vs outcome**
+- [ ] Reports what the team did ("looking at their feet") instead of describing the journey toward a defined future state
+- [ ] No "must be true" destination, so progress can't be judged
+
+**Us vs them**
+- [ ] Other teams framed as blockers or adversaries rather than partners with good intentions
+
 **Other Day 2 signals**
 - [ ] Papering over the giant crack — burying critical issues among minor items
 - [ ] Hiding the learning — describing failure without a clear mental model or actionable bridge
@@ -178,6 +192,14 @@ Reference: `context/daves-day-1-culture-kb.md`
 - [ ] Can the core message be understood in 30 seconds?
 - [ ] Is the "so what" clear in the first paragraph?
 - [ ] Are decisions needed stated explicitly (who decides what by when)?
+
+**Depth**
+- [ ] Would the reader's obvious next "why?" already be answered?
+- [ ] Are assumptions challenged and risks addressed, or does the doc stop at the first layer?
+
+**Reader empathy**
+- [ ] Is it written for this reader's goal, carrying only what they need to decide?
+- [ ] Is it frugal with their attention, not just their time?
 
 **Conviction**
 - [ ] Does the author take a clear position?

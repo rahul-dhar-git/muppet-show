@@ -170,6 +170,55 @@ Dave thanks his senior leadership group for being big-O, Day 1 owners: unafraid 
 
 ---
 
+## 9. Writing Is a Thinking Mechanism
+
+**Date:** Dec 2026
+**Source:** Written notes from Dave's town hall talk on what he learned over twelve years
+
+**Core message:** Narrative writing is a quiet mechanism. It is not about producing text or spreading information. It is a recipe for thinking, questioning, and learning, and then, once you understand deeply enough, for deciding and acting fast. Done properly, it exercises most of the leadership principles every time you write a doc.
+
+**The progression:**
+1. **Cluster bomber** — dumping everything you know about a topic. "Sometimes you hit a target, but I suspect it was by accident."
+2. **Empathy for the reader** — write for an audience, not on a topic.
+3. **What's the question?** — a doc answers a question. If you're not sure which one, check with whoever asked for the doc. Picking the right question means you work backwards from a key outcome.
+4. **FAQ skeleton** — answer the question directly and succinctly, then build a "walking skeleton" of FAQs by repeatedly asking Why. That gives a 1-page narrative line you can sense-check with others before you fill it out.
+5. **Dig deeper** — filling out the FAQ answers shows how much you don't know. Meeting the bar takes data, challenged assumptions, and addressed risks. This part takes time.
+6. **Mental model** — with a good set of FAQs you can see the forest for the trees and build a mental model: a brief explanation of how to think about the space that tells others how to act.
+7. **Simplify the mental model** — put it at the top of the doc, perhaps as tenets. Iterate until it is as simple as you can make it. The simpler it is, the easier to comprehend and remember, and the more influential you become.
+
+**Why short docs:** We're in a race, and each step is a decision. Lengthy docs with lazy detail make good decisions hard. An author who built a simple mental model brings a clear, concise doc with only what we need to decide. Be frugal with readers' attention and cognitive load as well as their time. One or two pages is normally plenty; over time six pages looks like far too many.
+
+**Other tools:**
+- **Anecdotes** often run counter to the data. That tells you your metrics are incomplete or false proxies, so keep looking.
+- **Metrics and levers** — levers drive change (add a mechanism, build a feature); metrics track it and reconcile it against the mental model (did the action cause the outcome?). A strong mental model explains how we exert control over the future.
+
+**Activity vs outcome:** Controlling your destiny starts with defining it: future-dated "must be true" statements. When goals and written updates list what the team is doing, they're "looking at their feet." Look at the horizon instead and **describe the journey**: where are we going and how is it going?
+
+**The AI warning:** Ask an AI to write the doc and it will churn out something passable, but you get none of the benefit of the thinking and learning.
+
+**Day 1:** Answer the reader's question. Dig with Why. Mental model up top. Short docs, fast decisions. Describe the journey.
+**Day 2:** Cluster-bomb the topic. Lazy detail. Report activity. Outsource the thinking.
+
+---
+
+## 10. Farewell: Keep Doing
+
+**Date:** 3 Dec 2026
+**Subject:** All the best for the future from Dave :)
+
+**Core message:** Dave's farewell note to his org, listing what made it fast. The writing and Day 1 points:
+
+- **Control your destiny.** Don't get contained by the status quo. Keep debating and deciding what you want to be true in the future, figure out what it takes, then make it happen fast. Working backwards is empowering and liberating.
+- **Keep writing, and thinking.** Answer the question(s) that matter most to your reader(s). Use the discipline of writing to ask "Why?" and dig deeper, because that's what makes you learn. Learning gives deeper understanding, which unblocks control.
+- **Keep taking risks.**
+- **Keep helping each other.** When the chips are down, pitch in. No team gets stuck.
+- **Keep trusting others.** In large organizations it can feel like others are against you. Everyone has good intentions and is doing their best. Trust them and they'll help you.
+
+**Day 1:** Decide the future and work backwards. Write to think. Trust and help other teams.
+**Day 2:** Contained by the status quo. Other teams as adversaries.
+
+---
+
 ## Summary: Day 1 vs Day 2 (Dave's Framework)
 
 | Day 1 | Day 2 |
@@ -182,3 +231,6 @@ Dave thanks his senior leadership group for being big-O, Day 1 owners: unafraid 
 | Customer judgment first, then move fast | Blind compliance or hiding behind principles |
 | Deep work, inbox zero, control your time | Back-to-back meetings, tactical hamster wheel |
 | Owners pitch in across boundaries, decide fast | Bureaucracy, RACI, ownership debates, moment passes |
+| Answer the reader's question, mental model up top, 1-2 pages | Cluster-bomb the topic, lazy detail |
+| Describe the journey toward a defined future | Report activity, "looking at your feet" |
+| Trust and help other teams | Other teams as adversaries |
