@@ -9,6 +9,9 @@ Context files and skills are referenced by absolute path into this repo, so
 edits to context/ and skills/ take effect without reinstalling. Edits to an
 agent spec need a re-run. Keep this clone where it is; if you move it, re-run.
 
+Each installed agent is stamped with the last commit that changed its spec or
+this script, and knows how to check itself ("are you current?").
+
 Usage:
   ./install.py                     install every agent
   ./install.py statler waldorf     install only these agents
@@ -20,6 +23,7 @@ import argparse
 import json
 import os
 import pathlib
+import subprocess
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parent
@@ -46,12 +50,35 @@ def files_to_read(spec):
     return paths
 
 
+def build_stamp(spec):
+    """Last commit that changed this agent's installed text (its spec or this script), plus -dirty if either has uncommitted edits."""
+    paths = [f"agents/{spec['name']}.agent-spec.json", "install.py"]
+    try:
+        git = ["git", "-C", str(REPO)]
+        commit = subprocess.run(git + ["log", "-1", "--format=%h", "--", *paths],
+                                capture_output=True, text=True, check=True).stdout.strip()
+        dirty = subprocess.run(git + ["status", "--porcelain", "--", *paths],
+                               capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+    return (commit or "uncommitted") + ("-dirty" if dirty else "")
+
+
 def agent_file(spec):
     front = ["---", f"name: {spec['name']}", f"description: {json.dumps(spec['description'], ensure_ascii=False)}"]
     if spec.get("tools") is not None:  # null means: inherit every tool the session has
         front.append(f"tools: {', '.join(spec['tools'])}")
     front.append("---")
-    preamble = [f"Paths such as context/..., skills/... and agents/... are relative to the muppet-show repo at {REPO}."]
+    stamp = build_stamp(spec)
+    preamble = [
+        f"Paths such as context/..., skills/... and agents/... are relative to the muppet-show repo at {REPO}.",
+        f"Installed build: {stamp} (last commit that changed agents/{spec['name']}.agent-spec.json or install.py).",
+        "If asked whether you are current or up to date: if you can run commands, run "
+        f"`git -C {REPO} fetch -q && git -C {REPO} status -sb` (is the clone behind GitHub?) and "
+        f"`{REPO}/install.py --dry-run {spec['name']}` (\"update\" means this installed copy is stale, \"same\" means current). "
+        "Report your build, both results, and the fix if needed: `git pull && ./install.py` in the repo. "
+        "If you cannot run commands, report your build and give those commands to the user to run.",
+    ]
     reads = files_to_read(spec)
     if reads:
         preamble.append("Before responding, read these files:")

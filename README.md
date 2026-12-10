@@ -44,6 +44,13 @@ git pull && ./install.py
 
 Edits to `context/` and `skills/` take effect without reinstalling. Edits to an agent spec need `./install.py` again.
 
+To check whether an installed agent is current, ask it ("are you current?"). Each agent is stamped at install with the last commit that changed its spec or `install.py`, and it checks itself against the repo and GitHub. Agents that can't run commands (statler) report their stamp and give you the commands. Or check yourself:
+
+```bash
+git fetch && git status -sb   # is the clone behind GitHub?
+./install.py --dry-run        # "update" = installed copy is stale, "same" = current
+```
+
 ## Spec format
 
 ```json
